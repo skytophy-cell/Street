@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      background: url('Street.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+    }
+
+    .dvd-text {
+      position: absolute;
+      font-size: 3em;
+      font-weight: bold;
+      color: white;
+      text-shadow: 1px 1px 0px #ccc,
+                   2px 2px 0px #bbb,
+                   3px 3px 0px #aaa,
+                   4px 4px 0px #999,
+                   5px 5px 0px #888;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .contact-container {
+      position: absolute;
+      top: 20%;
+      left: 10%;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      width: 400px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .contact-container h2 {
+      margin-top: 0;
+      font-size: 2em;
+      color: #1e7c3a;
+      text-shadow: 1px 1px 4px #000;
+    }
+
+    .contact-container p {
+      margin: 8px 0;
+      font-size: 1.1em;
+    }
+
+    .map-container {
+      position: absolute;
+      top: 20%;
+      right: 10%;
+      width: 500px;
+      height: 350px;
+      border: 5px solid #1e7c3a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ======= Street Sign Buttons ======= */
+    .top-sign {
+      position: absolute;
+      top: 5%; /* adjust vertical alignment with your background */
+      width: 220px;
+      height: 120px;
+      background: #1e7c3a;
+      border: 5px solid #fff;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1.4em;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .top-sign:hover {
+      background: #145629;
+    }
+    .sign-left { left: 15%; }
+    .sign-center { left: 50%; transform: translateX(-50%); }
+    .sign-right { right: 15%; }
+
+    /* ======= Home Button ======= */
+    .nav-home-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: transform 0.2s;
+      opacity: 0.95;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+      text-decoration: none;
+    }
+
+    .nav-home-btn:hover {
+      transform: scale(1.08) rotate(-2deg);
+      opacity: 1;
+      filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+    }
+
+    .nav-home-btn svg {
+      width: 12cm;
+      height: 4cm;
+    }
+
+    .nav-home-btn span {
+      position: absolute;
+      font-size: 1.4em;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #fff;
+      text-shadow: 1px 1px 4px #1e7c3a;
+    }
+  </style>
+</head>
+<body>
+  <div id="dvdText" class="dvd-text">Contact Us</div>
+
+  <div class="contact-container">
+    <h2>Get in Touch</h2>
+    <p><strong>Phone:</strong> +27 67 690 6812</p>
+    <p><strong>Email:</strong> 25302412@stadiio.ac.za</p>
+    <p><strong>Address:</strong> 123 Street Name, Pretoria, South Africa</p>
+  </div>
+
+  <div class="map-container">
+        <!-- Google Maps Embed -->
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3562.123456!2d28.0473!3d-25.7479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e956214e!2sPretoria!5e0!3m2!1sen!2sza!4v0000000000000" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+    </div>
+
+  <!-- ======= Top Street Signs ======= -->
+  <a href="About us.html" class="top-sign sign-left">About</a>
+  <a href="Courses.html" class="top-sign sign-center">Courses</a>
+  
+  <!-- ======= Home Button ======= -->
+  <a href="Street.html" class="nav-home-btn" title="Back to Home">
+    <svg viewBox="0 0 1500 600" fill="none">
+      <rect x="50" y="50" width="1400" height="500" rx="80" fill="#1e7c3a" stroke="#fff" stroke-width="30"/>
+      <polygon points="200,300 100,200 100,250 50,250 50,350 100,350 100,400" fill="#fff" stroke="#fff" stroke-width="8"/>
+    </svg>
+    <span>Home</span>
+  </a>
+
+  <script>
+    // DVD bouncing text
+    const dvd = document.getElementById("dvdText");
+    let x = 100, y = 100, dx = 2, dy = 2;
+
+    function animate() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const rect = dvd.getBoundingClientRect();
+
+      x += dx;
+      y += dy;
+
+      if (x <= 0 || x + rect.width >= vw) dx *= -1;
+      if (y <= 0 || y + rect.height >= vh) dy *= -1;
+
+      dvd.style.left = x + "px";
+      dvd.style.top = y + "px";
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>

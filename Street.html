@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Street Navigation</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        width: 100vw;
+        height: 100vh;
+        background: url('Street.jpg') no-repeat center center fixed;
+        background-size: 100vw 100vh;
+        position: relative;
+    }
+
+    .dvd-text {
+        position: absolute;
+        font-size: 3em;
+        font-weight: bold;
+        color: white;
+        text-shadow:
+            1px 1px 0px #ccc,
+            2px 2px 0px #bbb,
+            3px 3px 0px #aaa,
+            4px 4px 0px #999,
+            5px 5px 0px #888;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    /* Shared button styling */
+    .nav-street-btn {
+        position: absolute;
+        width: 360px;   /* match board */
+        height: 200px;  /* match board */
+        text-decoration: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+        transition: transform 0.2s;
+    }
+
+    .nav-street-btn:hover {
+        transform: scale(1.05);
+        filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+    }
+
+    .nav-street-btn svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .nav-street-btn span {
+        position: absolute;
+        color: #fff;
+        font-size: 1.4em;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-shadow: 1px 1px 4px #1e7c3a;
+        pointer-events: none;
+    }
+
+    /* Position signs inside the three boards */
+    #aboutBtn { top: 50px; left: 160px; }
+    #coursesBtn { top: 50px; left: 50%; transform: translateX(-50%); }
+    #contactBtn { top: 50px; right: 160px; }
+
+    /* Adjust text per button */
+    #aboutBtn span { left: 25px; }
+    #coursesBtn span { top: 50%; transform: translateY(-50%); }
+    #contactBtn span { right: 25px; }
+</style>
+</head>
+<body>
+    <div id="dvdText" class="dvd-text">Home Page</div>
+
+    <!-- About button (left arrow) -->
+    <a href="About us.html" class="nav-street-btn" id="aboutBtn" title="Go to About Us Page">
+        <svg viewBox="0 0 1500 900" preserveAspectRatio="xMidYMid meet">
+            <rect x="50" y="200" width="1400" height="500" rx="60" fill="#1e7c3a" stroke="#fff" stroke-width="30"/>
+            <polygon points="1200,450 1350,300 1350,400 1450,400 1450,500 1350,500 1350,600"
+                     fill="#fff" stroke="#fff" stroke-width="10"/>
+        </svg>
+        <span>About</span>
+    </a>
+
+    <!-- Courses button (up arrow) -->
+    <a href="CoursesPage.html" class="nav-street-btn" id="coursesBtn" title="Go to Courses Page">
+        <svg viewBox="0 0 1500 900" preserveAspectRatio="xMidYMid meet">
+            <rect x="50" y="200" width="1400" height="500" rx="60" fill="#1e7c3a" stroke="#fff" stroke-width="30"/>
+            <polygon points="750,220 600,420 700,420 700,600 800,600 800,420 900,420"
+                     fill="#fff" stroke="#fff" stroke-width="10"/>
+        </svg>
+        <span>Courses</span>
+    </a>
+
+    <!-- Contact button (right arrow) -->
+    <a href="Contact.html" class="nav-street-btn" id="contactBtn" title="Go to Contact Page">
+        <svg viewBox="0 0 1500 900" preserveAspectRatio="xMidYMid meet">
+            <rect x="50" y="200" width="1400" height="500" rx="60" fill="#1e7c3a" stroke="#fff" stroke-width="30"/>
+            <polygon points="300,450 150,300 150,400 50,400 50,500 150,500 150,600"
+                     fill="#fff" stroke="#fff" stroke-width="10"/>
+        </svg>
+        <span>Contact Us</span>
+    </a>
+
+    <script>
+        // DVD-style bouncing text
+        const dvd = document.getElementById("dvdText");
+        let x = 100, y = 100, dx = 2, dy = 2;
+
+        function animate() {
+            const vw = window.innerWidth, vh = window.innerHeight;
+            const rect = dvd.getBoundingClientRect();
+            x += dx; y += dy;
+            if (x <= 0 || x + rect.width >= vw) dx *= -1;
+            if (y <= 0 || y + rect.height >= vh) dy *= -1;
+            dvd.style.left = x + "px";
+            dvd.style.top = y + "px";
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>

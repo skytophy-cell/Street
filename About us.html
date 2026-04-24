@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us - Street Navigation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0b0b0b;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: rgba(0,0,0,0.9);
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.5em;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #1e7c3a;
+    }
+
+    .hero {
+      background: url('studio-dark.jpg') no-repeat center center/cover;
+      height: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 3em;
+      font-weight: bold;
+    }
+
+    .section {
+      padding: 60px 10%;
+    }
+
+    .about-text {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .about-text img {
+      width: 50%;
+      border-radius: 10px;
+    }
+
+    .about-text div {
+      width: 50%;
+    }
+
+    .about-text h3 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .skills {
+      background: #111;
+      border-radius: 10px;
+      padding: 40px;
+    }
+
+    .skills h3 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .skill-bar {
+      margin: 15px 0;
+    }
+
+    .skill-bar span {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      background: #333;
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #1e7c3a;
+      width: 0;
+      transition: width 1.5s ease;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .stats div {
+      flex: 1;
+    }
+
+    .cta {
+      background: url('camera-dark.jpg') no-repeat center center/cover;
+      padding: 100px 10%;
+      text-align: center;
+    }
+
+    .cta h3 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .cta a {
+      display: inline-block;
+      background: #1e7c3a;
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .cta a:hover {
+      background: #145629;
+    }
+
+    footer {
+      background: #0b0b0b;
+      padding: 30px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #333;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Street Navigation</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="AboutUs.html">About Us</a>
+      <a href="CoursesPage.html">Courses</a>
+      <a href="Contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>About Us</h2>
+  </section>
+
+  <section class="section about-text">
+    <img src="editing-studio.jpg" alt="Editing Studio">
+    <div>
+      <h3>We Always Make The Best</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas id odio placerat, convallis neque quis, interdum leo. Duis ut varius augue. Donec tincidunt iaculis ligula, et maximus est tincidunt eu.</p>
+      <a href="Contact.html" style="color:#1e7c3a; font-weight:bold;">Contact Us</a>
+    </div>
+  </section>
+
+  <section class="section skills">
+    <h3>Our Skills</h3>
+    <div class="skill-bar">
+      <span>Video Editing - 85%</span>
+      <div class="bar"><div class="bar-fill" style="width:85%;"></div></div>
+    </div>
+    <div class="skill-bar">
+      <span>Videography - 90%</span>
+      <div class="bar"><div class="bar-fill" style="width:90%;"></div></div>
+    </div>
+    <div class="skill-bar">
+      <span>Branding - 77%</span>
+      <div class="bar"><div class="bar-fill" style="width:77%;"></div></div>
+    </div>
+
+    <div class="stats">
+      <div><h4>20+</h4><p>Years Of Experience</p></div>
+      <div><h4>1,000+</h4><p>Projects Done</p></div>
+      <div><h4>300+</h4><p>Satisfied Clients</p></div>
+      <div><h4>64</h4><p>Awards Won</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h3>We Are Always Ready To Take A Perfect Shot</h3>
+    <a href="Contact.html">Get Started</a>
+  </section>
+
+  <footer>
+    <p>©️ 2025 Street Navigation | Powered by Vigraph</p>
+    <p>Email: support@mail.com</p>
+  </footer>
+</body>
+</html>
